@@ -1,35 +1,61 @@
-# React + TypeScript + Vite
+# Linux Atlas
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Linux Atlas is a curated discovery hub for Linux distributions, release sites, beginner resources, and open-source communities. It is designed as a calm starting point for people choosing a Linux desktop and as a useful directory for experienced users.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 with TypeScript
+- Vite 8 and the React Compiler
+- TanStack Router with file-based routing
+- Tailwind CSS 4 and DaisyUI
+- Lucide React icons
 
-## React Compiler
+## Getting started
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open the local URL printed by Vite. The production build can be created with:
+
+```bash
+npm run build
+npx tsc -b
+```
+
+## Project structure
+
+```text
+src/
+├── components/
+│   ├── atoms/          # Small visual primitives
+│   └── molecules/      # Composed reusable UI units
+├── routes/
+│   ├── __root.tsx      # Root TanStack Router route
+│   └── index.tsx       # Home route
+├── App.tsx             # Linux Atlas page composition and data
+├── App.css             # Page and component styling
+├── index.css           # Tailwind, DaisyUI, and global styles
+├── main.tsx            # Router bootstrap
+└── routeTree.gen.ts    # Generated route tree
+```
+
+The app follows an atomic component pattern. Atoms such as `DistroLogo` and `BrandMark` are used by molecules such as `DistroCard`, `SearchBar`, and `TopicFilters`. New page sections should compose existing components before introducing one-off markup.
+
+## Routing
+
+Routes live in `src/routes`. The TanStack Router Vite plugin generates the route tree during the Vite build. Add a new route file under `src/routes` and run the dev server or build to regenerate `src/routeTree.gen.ts`.
+
+## Current experience
+
+- Search across the featured distro index
+- Filter by discovery topics
+- Browse Ubuntu, Fedora, Arch Linux, Linux Mint, NixOS, and Pop!_OS
+- Visit official distribution download pages
+- Explore beginner guides and Linux communities
+- Responsive navigation for mobile screens
+
+## Content and links
+
+Distribution download links point to official project sites. Community links currently include DistroWatch, Linux.org, Linux Journey, Reddit Linux, Kernel.org, and GNU.org.

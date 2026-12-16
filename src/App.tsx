@@ -1,7 +1,29 @@
-import "./App.css";
+import { useMemo, useState } from 'react'
+import { Link } from '@tanstack/react-router'
+import { ArrowUpRight, ChevronDown, Download, CircleDot as GitHub, Menu, ShieldCheck, Star, Terminal, X } from 'lucide-react'
+import './App.css'
+import { DistroLogo } from './components/atoms/DistroLogo'
+import { SearchBar } from './components/molecules/SearchBar'
+import { TopicFilters } from './components/molecules/TopicFilters'
+import { DistroCard } from './components/molecules/DistroCard'
 
-function App() {
-  return <></>;
+type Distro = { name: string; family: string; description: string; color: string; logo: string; meta: string; url: string }
+const distros: Distro[] = [
+  { name: 'Ubuntu', family: 'Debian', description: 'The friendly, dependable Linux desktop for everyone.', color: '#e95420', logo: 'ubuntu', meta: 'LTS 24.04 · 64-bit', url: 'https://ubuntu.com/download/desktop' },
+  { name: 'Fedora Workstation', family: 'RPM', description: 'A polished, innovative desktop built by the community.', color: '#51a2da', logo: 'fedora', meta: '42 · Workstation', url: 'https://fedoraproject.org/workstation/download' },
+  { name: 'Arch Linux', family: 'Independent', description: 'A lightweight, flexible base for building your perfect system.', color: '#1793d1', logo: 'arch', meta: 'Rolling release · x86_64', url: 'https://archlinux.org/download/' },
+  { name: 'Linux Mint', family: 'Ubuntu', description: 'An elegant, comfortable operating system out of the box.', color: '#87cf3e', logo: 'mint', meta: '22.2 · Cinnamon', url: 'https://linuxmint.com/download.php' },
+  { name: 'NixOS', family: 'Independent', description: 'Reproducible, declarative, and surprisingly delightful.', color: '#5277c3', logo: 'nix', meta: '25.05 · Plasma', url: 'https://nixos.org/download/' },
+  { name: 'Pop!_OS', family: 'Ubuntu', description: 'A focused, beautiful workspace for makers and doers.', color: '#f5b335', logo: 'pop', meta: '24.04 LTS · COSMIC', url: 'https://system76.com/pop/download/' },
+]
+export function Layout() {
+  const [query, setQuery] = useState(''); const [topic, setTopic] = useState('All distros'); const [menu, setMenu] = useState(false)
+  const visible = useMemo(() => distros.filter(d => `${d.name} ${d.family} ${d.description}`.toLowerCase().includes(query.toLowerCase())), [query])
+    return <div className="app-shell"><header className="topbar"><Link to="." className="brand"><span className="brand-mark"><Terminal size={18} /></span><span>LINUX<span className="muted">ATLAS</span></span></Link><nav className={menu ? 'nav-open' : ''}><a href="#explore">Explore</a><a href="#guides">Guides</a><a href="#community">Community</a><a href="#about">About</a></nav><div className="header-actions"><a className="github-link" href="https://github.com" target="_blank"><GitHub size={16}/> GitHub <ArrowUpRight size={13}/></a><button className="menu-button" onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></div></header><main>
+    <section className="hero"><div className="hero-grid"></div><div className="eyebrow"><span className="live-dot"></span> The open source operating system index</div><h1>Find your next<br/><em>Linux.</em></h1><p className="hero-copy">A calm, curated starting point for exploring distributions, communities, and the people building the future of computing.</p><SearchBar value={query} onChange={setQuery}/><TopicFilters selected={topic} onSelect={setTopic}/></section>
+    <section className="featured section-wrap"><div className="section-label">EDITOR'S PICK <span></span> JUN 2025</div><div className="feature-card"><div className="feature-content"><div className="feature-badge"><Star size={13} fill="currentColor"/> FEATURED RELEASE</div><h2>Fedora<br/><span>Workstation 42</span></h2><p>A clean, powerful desktop that puts the latest open source technology in your hands. Built for developers, creators, and curious minds.</p><div className="feature-buttons"><a className="button primary" href="https://fedoraproject.org/workstation/download" target="_blank"><Download size={16}/> Download Fedora <ArrowUpRight size={14}/></a><a className="text-link" href="https://fedoramagazine.org/" target="_blank">Read the release notes <ArrowUpRight size={14}/></a></div></div><div className="feature-art"><div className="orbit orbit-one"></div><div className="orbit orbit-two"></div><div className="planet"><DistroLogo distro={distros[1]} big /></div><div className="art-caption">F42 <span>·</span> 2025</div></div></div></section>
+    <section id="explore" className="section-wrap explore"><div className="section-heading"><div><div className="section-label">THE INDEX <span></span> {visible.length} DISTRIBUTIONS</div><h2>Explore the ecosystem</h2></div><button className="sort-button">Recently updated <ChevronDown size={16}/></button></div><div className="distro-grid">{visible.map(d => <DistroCard distro={d} key={d.name}/>)}</div></section>
+    <section id="guides" className="guides section-wrap"><div className="section-label">START HERE <span></span> FOR THE CURIOUS</div><div className="guide-grid"><div><h2>New to Linux?</h2><p>It’s not as mysterious as it looks. Start with our quick guide to choosing a distribution that fits the way you work.</p><a className="text-link" href="https://linuxjourney.com/" target="_blank">Read the beginner's guide <ArrowUpRight size={14}/></a></div><div className="guide-list"><a href="https://distrowatch.com/" target="_blank"><span>01</span><strong>DistroWatch</strong><small>Compare popularity & news</small><ArrowUpRight size={15}/></a><a href="https://www.linux.org/" target="_blank"><span>02</span><strong>Linux.org</strong><small>Learn with the community</small><ArrowUpRight size={15}/></a><a href="https://www.reddit.com/r/linux/" target="_blank"><span>03</span><strong>r/linux</strong><small>Ask, share, and discuss</small><ArrowUpRight size={15}/></a></div></div></section>
+  </main><footer id="about"><div className="footer-brand"><span className="brand-mark"><Terminal size={16}/></span><span>LINUX<span className="muted">ATLAS</span></span></div><p>An open directory for an open world.</p><div className="footer-links"><a href="https://github.com" target="_blank">Contribute</a><a href="https://kernel.org" target="_blank">Kernel.org</a><a href="https://www.gnu.org/" target="_blank">GNU Project</a></div><span className="footer-note"><ShieldCheck size={14}/> Community maintained</span></footer></div>
 }
-
-export default App;
+export default Layout
